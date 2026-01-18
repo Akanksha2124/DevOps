@@ -1,0 +1,26 @@
+Create a repo and the PAT
+
+Dockerfile
+
+FROM alpine
+CMD ["echo","Hello World"]
+
+
+docker build -t program-6 .
+
+
+docker tag program-6 akanksha1402/program-6:latest
+docker login -u akanksha1402
+docker push akanksha1402/program-6:latest
+
+
+docker tag program-6 ghcr.io/akanksha2124/program-6:latest
+echo "GitHubPAT" | docker login ghcr.io -u Akanksha2124 --password-stdin
+docker push ghcr.io/akanksha2124/program-6:latest
+
+git init
+git add .
+git commit -m "inital Commit"
+git remote add origin https://github.com/Akanksha2124/prg-6.git
+git branch -M main
+git push -u origin main
